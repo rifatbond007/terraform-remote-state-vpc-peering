@@ -1,0 +1,64 @@
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+data.aws_ec2_instance_type_offerings.available: Reading...
+data.aws_ssm_parameter.al2023: Reading...
+aws_key_pair.lab: Refreshing state... [id=vpc-peering-lab-key]
+module.vpc_b.aws_vpc.this: Refreshing state... [id=vpc-089089ee74c881f33]
+module.vpc_a.aws_vpc.this: Refreshing state... [id=vpc-0b8ee65aad5560de2]
+data.aws_ec2_instance_type_offerings.available: Read complete after 1s [id=ap-southeast-1]
+data.aws_ssm_parameter.al2023: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+module.vpc_b.aws_internet_gateway.this: Refreshing state... [id=igw-03d51d4522e49d9d3]
+module.vpc_b.aws_route_table.public: Refreshing state... [id=rtb-084366fec022272ee]
+aws_security_group.b: Refreshing state... [id=sg-050075229855956a7]
+module.vpc_b.aws_subnet.public: Refreshing state... [id=subnet-0b5b36bf6c729057c]
+module.vpc_a.aws_internet_gateway.this: Refreshing state... [id=igw-087ee1029c90ac333]
+module.vpc_a.aws_route_table.public: Refreshing state... [id=rtb-01cf6460c3aca5620]
+aws_vpc_peering_connection.a_to_b: Refreshing state... [id=pcx-0989083d832893a41]
+module.vpc_a.aws_subnet.public: Refreshing state... [id=subnet-048f0fe8e96e2776e]
+aws_security_group.a: Refreshing state... [id=sg-084a78977e0a72968]
+module.vpc_b.aws_route.internet: Refreshing state... [id=r-rtb-084366fec022272ee1080289494]
+aws_vpc_security_group_egress_rule.b_all: Refreshing state... [id=sgr-03a44493999d0aafd]
+aws_vpc_security_group_ingress_rule.b_ssh: Refreshing state... [id=sgr-02747681e295a8724]
+aws_vpc_security_group_ingress_rule.b_icmp: Refreshing state... [id=sgr-0c361ac2791ce3c23]
+module.vpc_b.aws_route_table_association.public: Refreshing state... [id=rtbassoc-0ee0332fe63dccbbc]
+aws_instance.b: Refreshing state... [id=i-0178c43f4ff28cc93]
+module.vpc_a.aws_route.internet: Refreshing state... [id=r-rtb-01cf6460c3aca56201080289494]
+aws_route.b_to_a[0]: Refreshing state... [id=r-rtb-084366fec022272ee179966490]
+aws_route.a_to_b[0]: Refreshing state... [id=r-rtb-01cf6460c3aca56203322942084]
+aws_vpc_security_group_egress_rule.a_all: Refreshing state... [id=sgr-0729bc6ef1bbd80c6]
+aws_vpc_security_group_ingress_rule.a_ssh: Refreshing state... [id=sgr-00eb6d474f8673f14]
+aws_vpc_security_group_ingress_rule.a_icmp: Refreshing state... [id=sgr-0803bcf728822549c]
+module.vpc_a.aws_route_table_association.public: Refreshing state... [id=rtbassoc-09b8a07cdcfa82200]
+aws_instance.a: Refreshing state... [id=i-0adfbaeafe0cde1f5]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_route.a_to_b[0] will be destroyed
+  # (because index [0] is out of range for count)
+  - resource "aws_route" "a_to_b" {
+      - destination_cidr_block      = "10.1.0.0/16" -> null
+      - id                          = "r-rtb-01cf6460c3aca56203322942084" -> null
+      - igw_firewall                = [] -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "ap-southeast-1" -> null
+      - route_table_id              = "rtb-01cf6460c3aca5620" -> null
+      - state                       = "active" -> null
+      - vpc_peering_connection_id   = "pcx-0989083d832893a41" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: 
+Apply cancelled.

@@ -1,0 +1,29 @@
+$ terraform plan   (terminal 2, while terminal 1 waits at the apply prompt)
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+Acquiring state lock. This may take a few moments...
+
+Error: Error acquiring the state lock
+
+Error message: operation error DynamoDB: PutItem, https response error
+StatusCode: 400, RequestID:
+UGU5BOAA2GK5VUAQVM6F2VR23VVV4KQNSO5AEMVJF66Q9ASUAAJG,
+ConditionalCheckFailedException: The conditional request failed
+Lock Info:
+  ID:        9806595d-c630-362d-f43b-0173c26499d0
+  Path:      vpc-peering-lab-tfstate-505bf169/iac/vpc-peering/terraform.tfstate
+  Operation: OperationTypeApply
+  Who:       rifatbroh@<HOSTNAME>
+  Version:   1.17.2
+  Created:   2026-12-20 13:10:57.857554321 +0000 UTC
+  Info:      
+
+
+Terraform acquires a state lock to protect the state from being written
+by multiple users at the same time. Please resolve the issue above and try
+again. For most commands, you can disable locking with the "-lock=false"
+flag, but this is not recommended.
+exit code: 1

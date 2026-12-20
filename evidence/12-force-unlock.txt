@@ -1,0 +1,66 @@
+# Ctrl+C twice (SIGINT x2) on terraform PID 21906
+# apply exit code: 1
+# lock after Ctrl+C twice: [none, released cleanly]
+# Second attempt: hard kill (SIGKILL) on terraform PID 22025, simulating a crash
+# lock after hard kill: [377d7fa7-1e9f-0449-6c54-3a2040de18e4]
+
+# The stale lock, as stored in DynamoDB
+$ aws dynamodb scan --table-name vpc-peering-lab-tf-lock --region ap-southeast-1
+{
+    "Items": [
+        {
+            "LockID": {
+                "S": "vpc-peering-lab-tfstate-505bf169/iac/vpc-peering/terraform.tfstate"
+            },
+            "Info": {
+                "S": "{\"ID\":\"377d7fa7-1e9f-0449-6c54-3a2040de18e4\",\"Operation\":\"OperationTypeApply\",\"Info\":\"\",\"Who\":\"rifatbroh@<HOSTNAME>\",\"Version\":\"1.17.2\",\"Created\":\"2026-12-20T13:11:28.141219685Z\",\"Path\":\"vpc-peering-lab-tfstate-505bf169/iac/vpc-peering/terraform.tfstate\"}"
+            }
+        },
+        {
+            "Digest": {
+                "S": "eee91a4d294e8770c9599dd5b393c762"
+            },
+            "LockID": {
+                "S": "vpc-peering-lab-tfstate-505bf169/iac/vpc-peering/terraform.tfstate-md5"
+            }
+        }
+    ],
+    "Count": 2,
+    "ScannedCount": 2,
+    "ConsumedCapacity": null
+}
+
+# PID 22025 is gone, so this lock is stale
+$ terraform force-unlock -force 377d7fa7-1e9f-0449-6c54-3a2040de18e4
+Terraform state has been successfully unlocked!
+
+The state has been unlocked, and Terraform commands should now be able to
+obtain a new lock on the remote state.
+
+# After unlocking
+$ aws dynamodb scan --table-name vpc-peering-lab-tf-lock --region ap-southeast-1
+{
+    "Items": [
+        {
+            "Digest": {
+                "S": "eee91a4d294e8770c9599dd5b393c762"
+            },
+            "LockID": {
+                "S": "vpc-peering-lab-tfstate-505bf169/iac/vpc-peering/terraform.tfstate-md5"
+            }
+        }
+    ],
+    "Count": 1,
+    "ScannedCount": 1,
+    "ConsumedCapacity": null
+}
+
+$ terraform plan
+aws_vpc_security_group_egress_rule.b_all: Refreshing state... [id=sgr-03a44493999d0aafd]
+module.vpc_b.aws_route_table_association.public: Refreshing state... [id=rtbassoc-0ee0332fe63dccbbc]
+aws_instance.b: Refreshing state... [id=i-0178c43f4ff28cc93]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

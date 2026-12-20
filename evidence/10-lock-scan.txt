@@ -1,0 +1,25 @@
+$ aws dynamodb scan --table-name vpc-peering-lab-tf-lock --region ap-southeast-1
+{
+    "Items": [
+        {
+            "LockID": {
+                "S": "vpc-peering-lab-tfstate-505bf169/iac/vpc-peering/terraform.tfstate"
+            },
+            "Info": {
+                "S": "{\"ID\":\"9806595d-c630-362d-f43b-0173c26499d0\",\"Operation\":\"OperationTypeApply\",\"Info\":\"\",\"Who\":\"rifatbroh@<HOSTNAME>\",\"Version\":\"1.17.2\",\"Created\":\"2026-12-20T13:10:57.857554321Z\",\"Path\":\"vpc-peering-lab-tfstate-505bf169/iac/vpc-peering/terraform.tfstate\"}"
+            }
+        },
+        {
+            "Digest": {
+                "S": "eee91a4d294e8770c9599dd5b393c762"
+            },
+            "LockID": {
+                "S": "vpc-peering-lab-tfstate-505bf169/iac/vpc-peering/terraform.tfstate-md5"
+            }
+        }
+    ],
+    "Count": 2,
+    "ScannedCount": 2,
+    "ConsumedCapacity": null
+}
+
