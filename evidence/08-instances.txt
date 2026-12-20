@@ -1,0 +1,22 @@
+$ aws ec2 describe-instances --filters Name=tag:Project,Values=vpc-peering-lab Name=instance-state-name,Values=pending,running --query Reservations[].Instances[].{Name:Tags[?Key==`Name`]|[0].Value,Id:InstanceId,Type:InstanceType,State:State.Name,PublicIp:PublicIpAddress,PrivateIp:PrivateIpAddress,Vpc:VpcId}
+[
+    {
+        "Name": "vpc-peering-lab-ec2-a",
+        "Id": "i-0adfbaeafe0cde1f5",
+        "Type": "t2.micro",
+        "State": "running",
+        "PublicIp": "56.10.135.200",
+        "PrivateIp": "10.0.1.167",
+        "Vpc": "vpc-0b8ee65aad5560de2"
+    },
+    {
+        "Name": "vpc-peering-lab-ec2-b",
+        "Id": "i-0178c43f4ff28cc93",
+        "Type": "t2.micro",
+        "State": "running",
+        "PublicIp": "56.10.186.174",
+        "PrivateIp": "10.1.1.242",
+        "Vpc": "vpc-089089ee74c881f33"
+    }
+]
+

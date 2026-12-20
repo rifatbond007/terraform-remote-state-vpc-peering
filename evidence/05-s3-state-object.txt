@@ -1,0 +1,20 @@
+$ aws s3 ls s3://vpc-peering-lab-tfstate-505bf169/iac/vpc-peering/
+2026-12-20 19:13:19      60593 terraform.tfstate
+
+$ aws s3api head-object --bucket vpc-peering-lab-tfstate-505bf169 --key iac/vpc-peering/terraform.tfstate
+{
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-12-20T13:13:19+00:00",
+    "ContentLength": 60593,
+    "ETag": "\"9f649843b38c0f1cc495084e9f1a5199\"",
+    "VersionId": "_i3RbPwZhE4a174aVoEJ5mVXA9hNDdMj",
+    "ContentType": "application/json",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+}
+
+$ aws s3api get-bucket-versioning --bucket vpc-peering-lab-tfstate-505bf169
+{
+    "Status": "Enabled"
+}
+

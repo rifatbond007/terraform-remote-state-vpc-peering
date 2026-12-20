@@ -1,0 +1,54 @@
+$ aws ec2 describe-route-tables --filters Name=tag:Project,Values=vpc-peering-lab --query RouteTables[].{Name:Tags[?Key==`Name`]|[0].Value,Id:RouteTableId,Vpc:VpcId,Routes:Routes[].{Dest:DestinationCidrBlock,Gateway:GatewayId,Peering:VpcPeeringConnectionId,State:State}}
+[
+    {
+        "Name": "vpc-peering-lab-vpc-b-rt",
+        "Id": "rtb-084366fec022272ee",
+        "Vpc": "vpc-089089ee74c881f33",
+        "Routes": [
+            {
+                "Dest": "10.0.0.0/16",
+                "Gateway": null,
+                "Peering": "pcx-0989083d832893a41",
+                "State": "active"
+            },
+            {
+                "Dest": "10.1.0.0/16",
+                "Gateway": "local",
+                "Peering": null,
+                "State": "active"
+            },
+            {
+                "Dest": "0.0.0.0/0",
+                "Gateway": "igw-03d51d4522e49d9d3",
+                "Peering": null,
+                "State": "active"
+            }
+        ]
+    },
+    {
+        "Name": "vpc-peering-lab-vpc-a-rt",
+        "Id": "rtb-01cf6460c3aca5620",
+        "Vpc": "vpc-0b8ee65aad5560de2",
+        "Routes": [
+            {
+                "Dest": "10.0.0.0/16",
+                "Gateway": "local",
+                "Peering": null,
+                "State": "active"
+            },
+            {
+                "Dest": "10.1.0.0/16",
+                "Gateway": null,
+                "Peering": "pcx-0989083d832893a41",
+                "State": "active"
+            },
+            {
+                "Dest": "0.0.0.0/0",
+                "Gateway": "igw-087ee1029c90ac333",
+                "Peering": null,
+                "State": "active"
+            }
+        ]
+    }
+]
+

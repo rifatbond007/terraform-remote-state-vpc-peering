@@ -1,0 +1,29 @@
+$ aws s3api get-bucket-versioning --bucket vpc-peering-lab-tfstate-505bf169
+{
+    "Status": "Enabled"
+}
+
+$ aws s3api get-bucket-encryption --bucket vpc-peering-lab-tfstate-505bf169
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": false
+            }
+        ]
+    }
+}
+
+$ aws s3api get-public-access-block --bucket vpc-peering-lab-tfstate-505bf169
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+

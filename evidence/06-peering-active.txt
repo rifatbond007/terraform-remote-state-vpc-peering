@@ -1,0 +1,63 @@
+$ aws ec2 describe-vpc-peering-connections --vpc-peering-connection-ids pcx-0989083d832893a41
+{
+    "VpcPeeringConnections": [
+        {
+            "AccepterVpcInfo": {
+                "CidrBlock": "10.1.0.0/16",
+                "CidrBlockSet": [
+                    {
+                        "CidrBlock": "10.1.0.0/16"
+                    }
+                ],
+                "OwnerId": "<ACCOUNT_ID>",
+                "PeeringOptions": {
+                    "AllowDnsResolutionFromRemoteVpc": false,
+                    "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+                    "AllowEgressFromLocalVpcToRemoteClassicLink": false
+                },
+                "VpcId": "vpc-089089ee74c881f33",
+                "Region": "ap-southeast-1"
+            },
+            "RequesterVpcInfo": {
+                "CidrBlock": "10.0.0.0/16",
+                "CidrBlockSet": [
+                    {
+                        "CidrBlock": "10.0.0.0/16"
+                    }
+                ],
+                "OwnerId": "<ACCOUNT_ID>",
+                "PeeringOptions": {
+                    "AllowDnsResolutionFromRemoteVpc": false,
+                    "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+                    "AllowEgressFromLocalVpcToRemoteClassicLink": false
+                },
+                "VpcId": "vpc-0b8ee65aad5560de2",
+                "Region": "ap-southeast-1"
+            },
+            "Status": {
+                "Code": "active",
+                "Message": "Active"
+            },
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "vpc-peering-lab-a-to-b"
+                },
+                {
+                    "Key": "Env",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "vpc-peering-lab"
+                },
+                {
+                    "Key": "ManagedBy",
+                    "Value": "terraform"
+                }
+            ],
+            "VpcPeeringConnectionId": "pcx-0989083d832893a41"
+        }
+    ]
+}
+
