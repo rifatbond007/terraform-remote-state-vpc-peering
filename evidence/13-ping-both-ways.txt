@@ -1,0 +1,24 @@
+[EC2-A (10.0.1.167)]$ ping -c 4 10.1.1.242
+PING 10.1.1.242 (10.1.1.242) 56(84) bytes of data.
+64 bytes from 10.1.1.242: icmp_seq=1 ttl=127 time=1.31 ms
+64 bytes from 10.1.1.242: icmp_seq=2 ttl=127 time=0.449 ms
+64 bytes from 10.1.1.242: icmp_seq=3 ttl=127 time=0.319 ms
+64 bytes from 10.1.1.242: icmp_seq=4 ttl=127 time=0.499 ms
+
+--- 10.1.1.242 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3100ms
+rtt min/avg/max/mdev = 0.319/0.645/1.314/0.391 ms
+exit code: 0
+
+[EC2-B (10.1.1.242)]$ ping -c 4 10.0.1.167
+PING 10.0.1.167 (10.0.1.167) 56(84) bytes of data.
+64 bytes from 10.0.1.167: icmp_seq=1 ttl=127 time=0.306 ms
+64 bytes from 10.0.1.167: icmp_seq=2 ttl=127 time=0.306 ms
+64 bytes from 10.0.1.167: icmp_seq=3 ttl=127 time=0.475 ms
+64 bytes from 10.0.1.167: icmp_seq=4 ttl=127 time=0.309 ms
+
+--- 10.0.1.167 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3081ms
+rtt min/avg/max/mdev = 0.306/0.349/0.475/0.072 ms
+exit code: 0
+

@@ -1,0 +1,38 @@
+### 2. Restore the route
+$ terraform apply 
+  # aws_route.a_to_b[0] will be created
+Plan: 1 to add, 0 to change, 0 to destroy.
+aws_route.a_to_b[0]: Creating...
+aws_route.a_to_b[0]: Creation complete after 1s [id=r-rtb-01cf6460c3aca56203322942084]
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+$ VPC-A route table rtb-01cf6460c3aca5620
+10.0.0.0/16	local	None	active
+10.1.0.0/16	None	pcx-0989083d832893a41	active
+0.0.0.0/0	igw-087ee1029c90ac333	None	active
+
+### Ping must work again
+[EC2-A (10.0.1.167)]$ ping -c 4 10.1.1.242
+PING 10.1.1.242 (10.1.1.242) 56(84) bytes of data.
+64 bytes from 10.1.1.242: icmp_seq=1 ttl=127 time=0.501 ms
+64 bytes from 10.1.1.242: icmp_seq=2 ttl=127 time=0.298 ms
+64 bytes from 10.1.1.242: icmp_seq=3 ttl=127 time=0.296 ms
+64 bytes from 10.1.1.242: icmp_seq=4 ttl=127 time=0.303 ms
+
+--- 10.1.1.242 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3145ms
+rtt min/avg/max/mdev = 0.296/0.349/0.501/0.087 ms
+exit code: 0
+
+[EC2-B (10.1.1.242)]$ ping -c 4 10.0.1.167
+PING 10.0.1.167 (10.0.1.167) 56(84) bytes of data.
+64 bytes from 10.0.1.167: icmp_seq=1 ttl=127 time=0.274 ms
+64 bytes from 10.0.1.167: icmp_seq=2 ttl=127 time=0.291 ms
+64 bytes from 10.0.1.167: icmp_seq=3 ttl=127 time=0.276 ms
+64 bytes from 10.0.1.167: icmp_seq=4 ttl=127 time=0.277 ms
+
+--- 10.0.1.167 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3096ms
+rtt min/avg/max/mdev = 0.274/0.279/0.291/0.006 ms
+exit code: 0
+

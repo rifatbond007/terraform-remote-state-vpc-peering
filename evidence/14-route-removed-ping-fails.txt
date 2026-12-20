@@ -1,0 +1,21 @@
+### 1. Remove the VPC-A route to VPC-B
+$ terraform apply -var enable_route_a_to_b=false
+  # aws_route.a_to_b[0] will be destroyed
+Plan: 0 to add, 0 to change, 1 to destroy.
+aws_route.a_to_b[0]: Destroying... [id=r-rtb-01cf6460c3aca56203322942084]
+aws_route.a_to_b[0]: Destruction complete after 0s
+Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
+
+$ VPC-A route table rtb-01cf6460c3aca5620
+10.0.0.0/16	local	None	active
+0.0.0.0/0	igw-087ee1029c90ac333	None	active
+
+### Ping must fail
+[EC2-A (10.0.1.167)]$ ping -c 4 10.1.1.242
+PING 10.1.1.242 (10.1.1.242) 56(84) bytes of data.
+
+--- 10.1.1.242 ping statistics ---
+4 packets transmitted, 0 received, 100% packet loss, time 3115ms
+
+exit code: 1
+

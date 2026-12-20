@@ -1,0 +1,26 @@
+$ terraform fmt -check -recursive
+exit code: 0
+$ (backend) terraform validate
+Success! The configuration is valid.
+
+$ (main) terraform validate
+Success! The configuration is valid.
+
+$ (main) terraform validate rejects other instance types: plan -var instance_type=t3.large
+Error: Invalid value for variable
+
+  on variables.tf line 59:
+  59: variable "instance_type" {
+    ├────────────────
+    │ var.instance_type is "t3.large"
+
+Use a free-tier-eligible instance type. In this account that is t2.micro
+only.
+
+This was checked by the validation rule at variables.tf:66,3-13.
+$ (main) terraform plan
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
