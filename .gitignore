@@ -1,0 +1,16 @@
+# State
+*.tfstate
+*.tfstate.*
+# Local Terraform data and saved plans
+.terraform/
+*.tfplan
+crash.log
+crash.*.log
+# Personal values (my_ip); commit only the example
+*.tfvars
+!*.tfvars.example
+# Keys
+*.pem
+*.key
+id_rsa*
+id_ed25519*
